@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* Typography styles */
+
+/* Main font for the website */
+body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #444444;
+}
+
+/* Heading styles */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', sans-serif;
+    color: #172554;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Main heading */
+h1 {
+    font-size: 42px;
+    font-weight: 800;
+}
+
+/* Secondary headings */
+h2 {
+    font-size: 32px;
+}
+
+h3 {
+    font-size: 24px;
+}
+
+h4, h5, h6 {
+    font-size: 20px;
+}
+
+/* Paragraph styles */
+p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555555;
+    font-weight: 400;
+}
+
+/* Highlighted text */
+.highlight {
+    color: #2563eb;
+    font-weight: 800;
+}
+
+
+/* Task 3 - Buttons and links */
+
+/* Button styles */
+button,
+.btn {
+    border-radius: 30px;
+    padding: 12px 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* Button hover effect */
+button:hover,
+.btn:hover {
+    background-color: #172554;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* Button active effect */
+button:active,
+.btn:active {
+    transform: scale(0.96);
+}
+
+/* Link styles */
+a {
+    color: #0ea5e9;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+/* Link hover effect */
+a:hover {
+    color: #38bdf8;
+    text-decoration: underline;
+}
+
+/* Active links */
+a:active {
+    color: #1d4ed8;
+}
+
+
+/* Task 4 - Spacing and layout */
+
+/* General section spacing */
+section:not(#hero) {
+    padding: 70px 0;
+}
+
+/* About section */
+.about .content {
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+/* Resume section */
+.resume .resume-item {
+    padding: 20px 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    border-left: 3px solid #0ea5e9;
+}
+
+/* Portfolio section */
+.portfolio .portfolio-wrap {
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+/* Services section */
+.services .service-item {
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+}
+
+/* Contact section */
+.contact .info-item {
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+}
+
+/* Improve section titles */
+.section-title {
+    margin-bottom: 35px;
+}
+
+/* Smooth transitions */
+.about .content,
+.resume .resume-item,
+.services .service-item,
+.contact .info-item {
+    transition: all 0.3s ease;
+}
+
+
+/* Improve heading contrast */
+h1, h2, h3, h4, h5, h6 {
+    color: #e2e8f0;
+}
+
+/* Keep blue accent text */
+.highlight {
+    color: #0ea5e9;
+}
+
+
+/* Task 5 - Component 1: Navigation bar */
+
+#header {
+    background: #0b1922;
+    border-bottom: 1px solid #263746;
+    padding: 10px 0;
+}
+
+/* Navigation links */
+.navmenu a {
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+/* Navigation hover */
+.navmenu a:hover {
+    background-color: #172f40;
+    color: #38bdf8;
+}
+
+/* Active navigation link */
+.navmenu .active {
+    color: #38bdf8;
+    font-weight: 700;
+}
+
+
+/* Task 5 - Component 2: Portfolio cards */
+
+.portfolio .portfolio-wrap {
+    background-color: #14232e;
+    border: 1px solid #263746;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease;
+}
+
+/* Portfolio hover effect */
+.portfolio .portfolio-wrap:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(14, 165, 233, 0.2);
+    border-color: #0ea5e9;
+}
+
+
+/* Task 6 - Text contrast and readability */
+
+body {
+    color: #e2e8f0;
+    background-color: #0f1b22;
+}
+
+p {
+    color: #cbd5e1;
+}
+
+.section-title h2 {
+    color: #f8fafc;
+}
+
+.portfolio .portfolio-info h4 {
+    color: #f8fafc;
+}
+
+.portfolio .portfolio-info p {
+    color: #cbd5e1;
+}
+
+a {
+    color: #0ea5e9;
+}
