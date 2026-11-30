@@ -558,3 +558,94 @@ a {
         grid-template-columns: 1fr;
     }
 }
+/* Lab Work 10 - Animated Gradient Background */
+
+.services-page .services {
+    background: linear-gradient(
+        -45deg,
+        #0f172a,
+        #172554,
+        #164e63,
+        #1e293b
+    );
+    background-size: 400% 400%;
+    animation: gradientAnimation 12s ease infinite;
+}
+
+@keyframes gradientAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+/* Lab Work 10 - Animated Shapes */
+
+.about {
+    position: relative;
+    overflow: hidden;
+}
+
+.animated-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.shape {
+    position: absolute;
+    opacity: 0.25;
+}
+
+.circle {
+    width: 100px;
+    height: 100px;
+    background-color: #38bdf8;
+    border-radius: 50%;
+    top: 15%;
+    left: 5%;
+    animation: floatCircle 6s ease-in-out infinite;
+}
+
+.square {
+    width: 80px;
+    height: 80px;
+    background-color: #6366f1;
+    top: 65%;
+    right: 8%;
+    animation: rotateSquare 8s linear infinite;
+}
+
+@keyframes floatCircle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-30px);
+    }
+}
+
+@keyframes rotateSquare {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+.about .container {
+    position: relative;
+    z-index: 1;
+}
