@@ -715,3 +715,40 @@ a {
     margin-top: 5px;
     min-height: 18px;
 }
+
+/* Lab 11 - Form Results */
+
+.form-results {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #14232e;
+    border: 1px solid #263746;
+    border-radius: 12px;
+}
+
+.form-results h4 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid #263746;
+}
+
+.result-row span:first-child {
+    color: #94a3b8;
+}
+
+.result-row span:last-child {
+    color: #f8fafc;
+    font-weight: 600;
+    text-align: right;
+}
+
+.result-row:last-child {
+    border-bottom: none;
+}

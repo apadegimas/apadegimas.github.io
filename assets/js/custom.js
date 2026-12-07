@@ -143,19 +143,41 @@ form.addEventListener("submit", function(event) {
     resultTitle.textContent = "Submitted Information";
     formResults.appendChild(resultTitle);
 
-    for (const key in userData) {
+    
+const labels = {
+    firstName: "First Name: ",
+    lastName: "Last Name: ",
+    email: "Email: ",
+    phone: "Phone Number: ",
+    address: "Address: ",
+    rating1: "Website Rating: ",
+    rating2: "Design Rating: ",
+    rating3: "Functionality Rating: ",
+    averageRating: "Average Rating: "
+};
 
-        const resultLine = document.createElement("p");
+for (const key in userData) {
 
-        if (key === "averageRating") {
-            resultLine.textContent =
-                "Average rating: " + averageRating.toFixed(2);
-        } else {
-            resultLine.textContent = key + ": " + userData[key];
-        }
+    const resultLine = document.createElement("div");
+    resultLine.classList.add("result-row");
 
-        formResults.appendChild(resultLine);
+    const label = document.createElement("span");
+    label.textContent = labels[key];
+
+    const value = document.createElement("span");
+
+    if (key === "averageRating") {
+        value.textContent = averageRating.toFixed(2) + " / 10";
+    } else {
+        value.textContent = userData[key];
     }
+
+    resultLine.appendChild(label);
+    resultLine.appendChild(value);
+
+    formResults.appendChild(resultLine);
+}
+
 });
 // Clear all form fields and results
 const clearButton = document.getElementById("clearButton");
