@@ -649,3 +649,56 @@ a {
     position: relative;
     z-index: 1;
 }
+
+/* Lab Work 11 - Contact Form Styling */
+
+.lab11-form {
+    margin-top: 25px;
+}
+
+/* Rating labels */
+.lab11-form label {
+    display: block;
+    color: #e2e8f0;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* Input fields */
+.lab11-form .form-control {
+    background-color: #14232e;
+    color: #e2e8f0;
+    border: 1px solid #334b5c;
+    border-radius: 8px;
+    padding: 12px 15px;
+}
+
+/* Input focus */
+.lab11-form .form-control:focus {
+    background-color: #14232e;
+    color: #ffffff;
+    border-color: #38bdf8;
+    box-shadow: 0 0 5px rgba(56, 189, 248, 0.3);
+}
+
+/* Placeholder text */
+.lab11-form .form-control::placeholder {
+    color: #94a3b8;
+}
+
+/* Submit button when disabled */
+.lab11-form button:disabled {
+    background-color: #475569;
+    color: #94a3b8;
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Form results */
+.form-results {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #14232e;
+    border-radius: 10px;
+    color: #e2e8f0;
+}

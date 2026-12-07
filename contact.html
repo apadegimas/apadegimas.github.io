@@ -128,74 +128,71 @@
               <h3>Get In Touch</h3>
               <p>Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Vestibulum ante ipsum primis.</p>
 
-              
-<form id="lab11Form" class="lab11-form" data-aos="fade-up" data-aos-delay="200">
+              <form id="lab11Form" class="lab11-form" data-aos="fade-up" data-aos-delay="200">
+                <div class="row gy-4">
 
-    <div class="row gy-4">
+                   <!-- First Name -->
+                   <div class="col-md-6">
+                      <input type="text" id="firstName" name="firstName"
+                         class="form-control" placeholder="First Name" required>
+                   </div>
 
-        <!-- First Name -->
-        <div class="col-md-6">
-            <input type="text" id="firstName" name="firstName"
-                   class="form-control" placeholder="First Name" required>
-        </div>
-
-        <!-- Last Name -->
-        <div class="col-md-6">
+                <!-- Last Name -->
+                <div class="col-md-6">
             <input type="text" id="lastName" name="lastName"
                    class="form-control" placeholder="Last Name" required>
-        </div>
+                  </div>
 
         <!-- Email -->
-        <div class="col-md-6">
+                  <div class="col-md-6">
             <input type="email" id="email" name="email"
                    class="form-control" placeholder="Email Address" required>
-        </div>
+                  </div>
 
         <!-- Phone -->
-        <div class="col-md-6">
+                  <div class="col-md-6">
             <input type="tel" id="phone" name="phone"
                    class="form-control" placeholder="Phone Number" required>
-        </div>
+                  </div>
 
         <!-- Address -->
-        <div class="col-12">
+                <div class="col-12">
             <input type="text" id="address" name="address"
                    class="form-control" placeholder="Address" required>
-        </div>
+                </div>
 
         <!-- Rating Questions -->
-        <div class="col-12">
+               <div class="col-12">
             <label for="rating1">How would you rate my website? (1-10)</label>
             <input type="number" id="rating1" name="rating1"
                    class="form-control" min="1" max="10" required>
-        </div>
+               </div>
 
-        <div class="col-12">
+               <div class="col-12">
             <label for="rating2">How would you rate the design? (1-10)</label>
             <input type="number" id="rating2" name="rating2"
                    class="form-control" min="1" max="10" required>
-        </div>
+               </div>
 
-        <div class="col-12">
+               <div class="col-12">
             <label for="rating3">How would you rate the functionality? (1-10)</label>
             <input type="number" id="rating3" name="rating3"
                    class="form-control" min="1" max="10" required>
-        </div>
+              </div>
 
         <!-- Submit Button -->
-        <div class="col-12 text-center">
+             <div class="col-12 text-center">
             <button type="submit" id="submitButton" class="btn" disabled>
                 Submit
             </button>
+             </div>
+
         </div>
 
-    </div>
-
-</form>
+      </form>
 
 <!-- Form Results -->
 <div id="formResults" class="form-results"></div>
-
 
             </div>
           </div>
@@ -251,6 +248,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 
 </body>
 
