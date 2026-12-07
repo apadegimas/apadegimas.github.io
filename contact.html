@@ -135,30 +135,36 @@
                    <div class="col-md-6">
                       <input type="text" id="firstName" name="firstName"
                          class="form-control" placeholder="First Name" required>
+                         <small class="validation-message"></small>
                    </div>
 
                 <!-- Last Name -->
                 <div class="col-md-6">
             <input type="text" id="lastName" name="lastName"
                    class="form-control" placeholder="Last Name" required>
+                   <small class="validation-message"></small>
                   </div>
 
         <!-- Email -->
                   <div class="col-md-6">
             <input type="email" id="email" name="email"
                    class="form-control" placeholder="Email Address" required>
+                   <small class="validation-message"></small>
                   </div>
 
         <!-- Phone -->
-                  <div class="col-md-6">
-            <input type="tel" id="phone" name="phone"
-                   class="form-control" placeholder="Phone Number" required>
-                  </div>
+              <div class="col-md-6">
+                <input type="tel" id="phone" name="phone"
+                       class="form-control" placeholder="+370 xxx xxxxx"
+                      maxlength="14" required>
+                <small class="validation-message"></small>
+              </div>
 
         <!-- Address -->
                 <div class="col-12">
             <input type="text" id="address" name="address"
                    class="form-control" placeholder="Address" required>
+                   <small class="validation-message"></small>
                 </div>
 
         <!-- Rating Questions -->
@@ -166,25 +172,32 @@
             <label for="rating1">How would you rate my website? (1-10)</label>
             <input type="number" id="rating1" name="rating1"
                    class="form-control" min="1" max="10" required>
+                   <small class="validation-message"></small>
                </div>
 
                <div class="col-12">
             <label for="rating2">How would you rate the design? (1-10)</label>
             <input type="number" id="rating2" name="rating2"
                    class="form-control" min="1" max="10" required>
+                   <small class="validation-message"></small>
                </div>
 
                <div class="col-12">
             <label for="rating3">How would you rate the functionality? (1-10)</label>
             <input type="number" id="rating3" name="rating3"
                    class="form-control" min="1" max="10" required>
+                   <small class="validation-message"></small>
               </div>
 
         <!-- Submit Button -->
              <div class="col-12 text-center">
             <button type="submit" id="submitButton" class="btn" disabled>
-                Submit
-            </button>
+    Submit
+</button>
+
+<button type="button" id="clearButton" class="btn">
+    Clear
+</button>
              </div>
 
         </div>

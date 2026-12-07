@@ -702,3 +702,16 @@ a {
     border-radius: 10px;
     color: #e2e8f0;
 }
+/* Lab 11 - Real-time validation */
+
+.invalid-field {
+    border: 1px solid #ff4d4d !important;
+}
+
+.validation-message {
+    display: block;
+    color: #ff4d4d;
+    font-size: 13px;
+    margin-top: 5px;
+    min-height: 18px;
+}

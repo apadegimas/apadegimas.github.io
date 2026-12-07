@@ -1,64 +1,148 @@
 
 // Lab Work 11 - Contact Form
 
-// Get the form and submit button
 const form = document.getElementById("lab11Form");
 const submitButton = document.getElementById("submitButton");
 const formResults = document.getElementById("formResults");
 
-// Get all required input fields
-const inputs = form.querySelectorAll("input[required]");
+// Get fields that need validation
+const fields = [
+    document.getElementById("firstName"),
+    document.getElementById("lastName"),
+    document.getElementById("email"),
+    document.getElementById("address"),
+    document.getElementById("rating1"),
+    document.getElementById("rating2"),
+    document.getElementById("rating3")
+];
 
-// Check if all fields are completed correctly
-function checkForm() {
+// Validate one field
+function validateField(field) {
 
-    if (form.checkValidity()) {
-        submitButton.disabled = false;
-    } else {
-        submitButton.disabled = true;
+    const value = field.value.trim();
+    let error = "";
+
+    if (value === "") {
+        error = "This field is required.";
+    }
+    else if (field.id === "firstName" || field.id === "lastName") {
+        if (!/^[a-zA-ZÀ-ž\s-]+$/.test(value)) {
+            error = "Only letters are allowed.";
+        }
+    }
+    else if (field.id === "email") {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+            error = "Enter a valid email address.";
+        }
+    }
+    else if (field.id.startsWith("rating")) {
+        const rating = Number(value);
+
+        if (!Number.isInteger(rating) || rating < 1 || rating > 10) {
+            error = "Rating must be a whole number from 1 to 10.";
+        }
     }
 
+    // Display error message
+    const message = field.nextElementSibling;
+    message.textContent = error;
+
+    // Add or remove red border
+    field.classList.toggle("invalid-field", error !== "");
+
+    return error === "";
 }
 
-// Check the form whenever the user changes an input
-inputs.forEach(function(input) {
-    input.addEventListener("input", checkForm);
-});
+// Check all fields
+function checkForm() {
 
-// Process the form when submitted
+    let isValid = true;
+
+    fields.forEach(function(field) {
+        if (!validateField(field)) {
+            isValid = false;
+        }
+    });
+
+// Validate phone number
+const phone = document.getElementById("phone");
+const phoneMessage = phone.nextElementSibling;
+
+const phoneValid = /^\+370 6\d{2} \d{5}$/.test(phone.value);
+
+if (!phoneValid) {
+    phoneMessage.textContent = "Enter a valid Lithuanian phone number.";
+    phone.classList.add("invalid-field");
+    isValid = false;
+} else {
+    phoneMessage.textContent = "";
+    phone.classList.remove("invalid-field");
+}
+    submitButton.disabled = !isValid;
+}
+
+// Validate fields while typing
+fields.forEach(function(field) {
+    field.addEventListener("input", checkForm);
+});
+// Format Lithuanian phone number automatically
+const phone = document.getElementById("phone");
+
+phone.addEventListener("input", function() {
+
+    let digits = phone.value.replace(/\D/g, "");
+
+    // Remove country code if it was pasted
+    if (digits.startsWith("370")) {
+        digits = digits.substring(3);
+    }
+
+    // Keep only 8 digits
+    digits = digits.substring(0, 8);
+
+    // Add formatting
+    if (digits.length > 0) {
+        phone.value = "+370 " + digits.substring(0, 3);
+
+        if (digits.length > 3) {
+            phone.value += " " + digits.substring(3);
+        }
+    } else {
+        phone.value = "";
+    }
+
+    checkForm();
+});
+// Process the form
 form.addEventListener("submit", function(event) {
 
-    // Prevent the page from reloading
     event.preventDefault();
 
-    // Collect all form values
-    const formData = new FormData(form);
+    checkForm();
 
-    // Store values in a JavaScript object
+    if (submitButton.disabled) {
+        return;
+    }
+
+    const formData = new FormData(form);
     const userData = Object.fromEntries(formData.entries());
 
-    // Convert ratings to numbers
     const rating1 = Number(userData.rating1);
     const rating2 = Number(userData.rating2);
     const rating3 = Number(userData.rating3);
 
-    // Calculate average rating
     const averageRating = (rating1 + rating2 + rating3) / 3;
 
-    // Add average rating to the object
     userData.averageRating = averageRating;
 
-    // Display object in browser console
     console.log(userData);
 
-    // Display submitted information on the website
     formResults.innerHTML = "";
 
     const resultTitle = document.createElement("h4");
     resultTitle.textContent = "Submitted Information";
     formResults.appendChild(resultTitle);
 
-    // Display all object values
     for (const key in userData) {
 
         const resultLine = document.createElement("p");
@@ -67,11 +151,35 @@ form.addEventListener("submit", function(event) {
             resultLine.textContent =
                 "Average rating: " + averageRating.toFixed(2);
         } else {
-            resultLine.textContent =
-                key + ": " + userData[key];
+            resultLine.textContent = key + ": " + userData[key];
         }
 
         formResults.appendChild(resultLine);
     }
+});
+// Clear all form fields and results
+const clearButton = document.getElementById("clearButton");
+
+clearButton.addEventListener("click", function() {
+
+    // Reset all form fields
+    form.reset();
+
+    // Remove validation errors
+    fields.forEach(function(field) {
+        field.classList.remove("invalid-field");
+        field.nextElementSibling.textContent = "";
+    });
+
+    // Clear phone validation
+    const phone = document.getElementById("phone");
+    phone.classList.remove("invalid-field");
+    phone.nextElementSibling.textContent = "";
+
+    // Clear submitted results
+    formResults.innerHTML = "";
+
+    // Disable Submit button again
+    submitButton.disabled = true;
 
 });
