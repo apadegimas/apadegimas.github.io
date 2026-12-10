@@ -40,6 +40,34 @@ const skills = [
     xp: 60
   }
 ];
+// Save skill statuses to Local Storage
+function saveSkillStatuses() {
+
+  localStorage.setItem("skillStatuses", JSON.stringify(skills));
+
+}
+// Load skill statuses from Local Storage
+function loadSkillStatuses() {
+
+  const savedSkills = localStorage.getItem("skillStatuses");
+
+  if (savedSkills) {
+
+    const loadedSkills = JSON.parse(savedSkills);
+
+    skills.forEach(skill => {
+
+      const savedSkill = loadedSkills.find(item => item.name === skill.name);
+
+      if (savedSkill) {
+        skill.status = savedSkill.status;
+      }
+
+    });
+
+  }
+
+}
 function renderSkillCards() {
 
   // getting the three skill columns
@@ -95,6 +123,7 @@ statusSelect.addEventListener("change", function() {
   updateExperienceInfo();
   updateXPProgress();
   updateSkillStatistics();
+  saveSkillStatuses();
 });
     // Place the card in the correct column
     if (skill.status === "Planned") {
@@ -236,6 +265,8 @@ function updateSkillStatistics() {
 }
 // Display skill cards when the page loads
 if (document.getElementById("competency")) {
+
+  loadSkillStatuses();
 
   renderSkillCards();
   updateExperienceInfo();
