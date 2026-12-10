@@ -752,3 +752,47 @@ a {
 .result-row:last-child {
     border-bottom: none;
 }
+
+/* Lab 12 - Skill status dropdown */
+
+.skill-status-select {
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+
+  background-color: #1e3445;
+  color: #ffffff;
+
+  border: 1px solid #355166;
+  border-radius: 6px;
+
+  padding: 7px 34px 7px 12px;
+  margin-top: 12px;
+
+  font-size: 13px;
+  font-family: inherit;
+
+  cursor: pointer;
+  outline: none;
+
+  /* Custom dropdown arrow */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+
+  transition: border-color 0.2s ease;
+}
+
+.skill-status-select:hover {
+  border-color: #38bdf8;
+}
+
+.skill-status-select:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.12);
+}
+
+.skill-status-select option {
+  background-color: #162733;
+  color: #ffffff;
+}

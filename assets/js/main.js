@@ -68,6 +68,7 @@ function renderSkillCards() {
     card.appendChild(xp);
     // Create status dropdown
     const statusSelect = document.createElement("select");
+    statusSelect.className = "skill-status-select";
 
     const statuses = ["Planned", "In Progress", "Completed"];
 
