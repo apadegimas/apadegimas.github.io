@@ -8,7 +8,240 @@
 
 (function() {
   "use strict";
+const skills = [
+  {
+    name: "HTML Structure",
+    status: "Planned",
+    xp: 30
+  },
+  {
+    name: "CSS Layout",
+    status: "Planned",
+    xp: 40
+  },
+  {
+    name: "Python Basics",
+    status: "In Progress",
+    xp: 50
+  },
+  {
+    name: "Responsive Design",
+    status: "In Progress",
+    xp: 55
+  },
+  {
+    name: "GitHub Pages",
+    status: "Completed",
+    xp: 70
+  },
+  {
+    name: "HTML Basics",
+    status: "Completed",
+    xp: 60
+  }
+];
+function renderSkillCards() {
 
+  // getting the three skill columns
+  const plannedColumn = document.getElementById("planned-skills");
+  const progressColumn = document.getElementById("progress-skills");
+  const completedColumn = document.getElementById("completed-skills");
+
+  // clearing existing skill cards
+  plannedColumn.querySelectorAll(".skill-card").forEach(card => card.remove());
+  progressColumn.querySelectorAll(".skill-card").forEach(card => card.remove());
+  completedColumn.querySelectorAll(".skill-card").forEach(card => card.remove());
+
+  // generating cards from the skills array
+  skills.forEach(skill => {
+
+    const card = document.createElement("div");
+    card.className = "skill-card";
+
+    const name = document.createElement("h4");
+    name.textContent = skill.name;
+
+    const xp = document.createElement("span");
+    xp.textContent = skill.xp + " XP";
+
+    card.appendChild(name);
+    card.appendChild(xp);
+    // Create status dropdown
+    const statusSelect = document.createElement("select");
+
+    const statuses = ["Planned", "In Progress", "Completed"];
+
+   statuses.forEach(status => {
+     const option = document.createElement("option");
+
+      option.value = status;
+      option.textContent = status;
+
+     if (skill.status === status) {
+       option.selected = true;
+       }
+
+  statusSelect.appendChild(option);
+});
+
+card.appendChild(statusSelect);
+// Change skill status
+statusSelect.addEventListener("change", function() {
+
+  skill.status = statusSelect.value;
+
+  renderSkillCards();
+  updateExperienceInfo();
+  updateXPProgress();
+  updateSkillStatistics();
+});
+    // Place the card in the correct column
+    if (skill.status === "Planned") {
+      plannedColumn.appendChild(card);
+    }
+    else if (skill.status === "In Progress") {
+      progressColumn.appendChild(card);
+    }
+    else if (skill.status === "Completed") {
+      completedColumn.appendChild(card);
+    }
+
+  });
+}
+// Calculate total experience points
+function calculateTotalXP() {
+
+  let totalXP = 0;
+
+  skills.forEach(skill => {
+
+    if (skill.status === "Completed") {
+      totalXP += skill.xp;
+    }
+
+  });
+
+  return totalXP;
+}
+
+// Calculate current level and rank
+function calculateLevel() {
+
+  const totalXP = calculateTotalXP();
+
+  if (totalXP >= 300) {
+    return { level: 4, rank: "Professional" };
+  }
+  else if (totalXP >= 150) {
+    return { level: 3, rank: "Specialist" };
+  }
+  else if (totalXP >= 50) {
+    return { level: 2, rank: "Trainee" };
+  }
+  else {
+    return { level: 1, rank: "Beginner" };
+  }
+}
+
+// Update experience information
+function updateExperienceInfo() {
+
+  const totalXP = calculateTotalXP();
+  const levelInfo = calculateLevel();
+
+  document.getElementById("total-xp").textContent = totalXP + " XP";
+
+  document.getElementById("current-level").textContent =
+    "Level " + levelInfo.level;
+
+  document.getElementById("current-rank").textContent =
+    levelInfo.rank;
+}
+
+// Calculate XP progress
+function updateXPProgress() {
+
+  const totalXP = calculateTotalXP();
+  const levelInfo = calculateLevel();
+
+  let currentLevelXP;
+  let nextLevelXP;
+
+  if (levelInfo.level === 1) {
+    currentLevelXP = 0;
+    nextLevelXP = 50;
+  }
+  else if (levelInfo.level === 2) {
+    currentLevelXP = 50;
+    nextLevelXP = 150;
+  }
+  else if (levelInfo.level === 3) {
+    currentLevelXP = 150;
+    nextLevelXP = 300;
+  }
+  else {
+    currentLevelXP = 300;
+    nextLevelXP = 300;
+  }
+
+  let progress;
+
+  if (levelInfo.level === 4) {
+    progress = 100;
+  }
+  else {
+    progress = ((totalXP - currentLevelXP) /
+      (nextLevelXP - currentLevelXP)) * 100;
+  }
+
+  document.getElementById("xp-percentage").textContent =
+    Math.round(progress) + "%";
+
+  document.getElementById("xp-progress-fill").style.width =
+    progress + "%";
+
+  document.getElementById("xp-progress-fill").setAttribute(
+    "aria-valuenow", progress
+  );
+
+  document.getElementById("xp-progress-text").textContent =
+    totalXP + " / " + nextLevelXP + " XP";
+}
+// Update skill statistics
+function updateSkillStatistics() {
+
+  const totalSkills = skills.length;
+
+  let completedSkills = 0;
+
+  skills.forEach(skill => {
+
+    if (skill.status === "Completed") {
+      completedSkills++;
+    }
+
+  });
+
+  const completionRate = (completedSkills / totalSkills) * 100;
+
+  document.getElementById("total-skills").textContent =
+    totalSkills;
+
+  document.getElementById("completed-skills-count").textContent =
+    completedSkills;
+
+  document.getElementById("completion-rate").textContent =
+    Math.round(completionRate) + "%";
+}
+// Display skill cards when the page loads
+if (document.getElementById("competency")) {
+
+  renderSkillCards();
+  updateExperienceInfo();
+  updateXPProgress();
+  updateSkillStatistics();
+
+}
   /**
    * Apply .scrolled class to the body as the page is scrolled down
    */
